@@ -1,40 +1,40 @@
-import specialAttack from '../app';
+import Validator from '../app';
 
-const character = {
-  name: 'Лучник',
-  type: 'Bowman',
-  health: 50,
-  level: 3,
-  attack: 40,
-  defence: 10,
-  special: [
-    {
-      id: 8,
-      name: 'Двойной выстрел',
-      icon: 'http://...',
-      description: 'Двойной выстрел наносит двойной урон',
-    },
-    {
-      id: 9,
-      name: 'Нокаутирующий удар',
-      icon: 'http://...',
-    },
-  ],
-};
-
-test('array of objects with four fields', () => {
-  const expected = [{
-    id: 8,
-    name: 'Двойной выстрел',
-    icon: 'http://...',
-    description: 'Двойной выстрел наносит двойной урон',
-  },
-  {
-    id: 9,
-    name: 'Нокаутирующий удар',
-    icon: 'http://...',
-    description: 'Описание недоступно',
-  }];
-
-  expect(expected).toEqual(specialAttack(character));
+test('validate 0-9 a-z _ -', () => {
+  const username = 'support-1_company';
+  expect(Validator.validateUsername(username)).toBeTruthy();
 });
+
+test.each([
+  ['support%company'],
+  ['support!company'],
+  ['support;company'],
+  ['support.company']])(
+  ('spec`s should be falsy'),
+  (str) => {
+    expect(Validator.validateUsername(str)).toBeFalsy();
+  },
+);
+
+test('validate 3 digits', () => {
+  const username = 'support-123_company';
+  expect(Validator.validateUsername(username)).toBeTruthy();
+});
+
+test('4 digits should be falsy', () => {
+  const username = 'support-1234_company';
+  expect(Validator.validateUsername(username)).toBeFalsy();
+});
+
+test.each([
+  ['1support-1_company'],
+  ['support-1_company2'],
+  ['-support_company'],
+  ['support-1_company-'],
+  ['_support-1_company'],
+  ['support-1_company_']])(
+  ('no specs or digits at begin/start'),
+  (str) => {
+    expect(Validator.validateUsername(str)).toBeFalsy();
+  },
+);
