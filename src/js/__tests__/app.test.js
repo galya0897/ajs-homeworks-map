@@ -1,43 +1,40 @@
-import personage from '../app';
+import specialAttack from '../app';
 
-test('sort personage', () => {
-  const obj = {
-    name: 'мечник', health: 10, level: 2, attack: 80, defence: 40,
-  };
-  const result = [
-    { key: 'name', value: 'мечник' },
-    { key: 'level', value: 2 },
-    { key: 'attack', value: 80 },
-    { key: 'defence', value: 40 },
-    { key: 'health', value: 10 },
-  ];
-  expect(personage(obj, ['name', 'level'])).toEqual(result);
-});
+const character = {
+  name: 'Лучник',
+  type: 'Bowman',
+  health: 50,
+  level: 3,
+  attack: 40,
+  defence: 10,
+  special: [
+    {
+      id: 8,
+      name: 'Двойной выстрел',
+      icon: 'http://...',
+      description: 'Двойной выстрел наносит двойной урон',
+    },
+    {
+      id: 9,
+      name: 'Нокаутирующий удар',
+      icon: 'http://...',
+    },
+  ],
+};
 
-test('sort personagee', () => {
-  const obj = {
-    name: 'мечник', health: 10, level: 2, attack: 80, defence: 40,
-  };
-  const result = [
-    { key: 'level', value: 2 },
-    { key: 'defence', value: 40 },
-    { key: 'name', value: 'мечник' },
-    { key: 'attack', value: 80 },
-    { key: 'health', value: 10 },
-  ];
-  expect(personage(obj, ['level', 'defence', 'name'])).toEqual(result);
-});
+test('array of objects with four fields', () => {
+  const expected = [{
+    id: 8,
+    name: 'Двойной выстрел',
+    icon: 'http://...',
+    description: 'Двойной выстрел наносит двойной урон',
+  },
+  {
+    id: 9,
+    name: 'Нокаутирующий удар',
+    icon: 'http://...',
+    description: 'Описание недоступно',
+  }];
 
-test('sort w/o personage', () => {
-  const obj = {
-    name: 'мечник', health: 10, level: 2, attack: 80, defence: 40,
-  };
-  const result = [
-    { key: 'attack', value: 80 },
-    { key: 'defence', value: 40 },
-    { key: 'health', value: 10 },
-    { key: 'level', value: 2 },
-    { key: 'name', value: 'мечник' },
-  ];
-  expect(personage(obj)).toEqual(result);
+  expect(expected).toEqual(specialAttack(character));
 });
