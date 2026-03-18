@@ -1,6 +1,21 @@
-export default class Validator {
-  static validateUsername(username) {
-    return /^[a-z][-\w]+[a-z]$/i.test(username) && !/\d{4,}/.test(username);
+export default class Team {
+	constructor() {
+    this.members = new Set();
+	}
+
+	add(character) {
+    if (this.members.has(character)) {
+		throw new Error('Ошибка');
+  }
+  this.members.add(character);
+	}
+
+	addAll(...characters) {
+    characters.forEach((character) => this.members.add(character));
+	}
+
+	toArray() {
+    return ([...this.members]);
 	}
 }
 

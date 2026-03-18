@@ -1,40 +1,39 @@
-import Validator from '../app';
+import Team from '../app';
 
-test('validate 0-9 a-z _ -', () => {
-  const username = 'support-1_company';
-  expect(Validator.validateUsername(username)).toBeTruthy();
+const zombi = { name: 'Zombie', className: 'zombi' };
+const devil = { name: 'Daemon', className: 'devil' };
+const mage = { name: 'Magition', className: 'mage' };
+
+test('must add the right character to the team', () => {  //добавить
+  const myTeam = new Team();
+  myTeam.add(mage);
+  const recieved = myTeam.members.has(mage);
+  expect(recieved).toBe(true);
 });
 
-test.each([
-  ['support%company'],
-  ['support!company'],
-  ['support;company'],
-  ['support.company']])(
-  ('spec`s should be falsy'),
-  (str) => {
-    expect(Validator.validateUsername(str)).toBeFalsy();
-  },
-);
-
-test('validate 3 digits', () => {
-  const username = 'support-123_company';
-  expect(Validator.validateUsername(username)).toBeTruthy();
+test('should give an error when trying to add a character already in the team', () => { // уже есть
+  expect(() => {
+    const myTeam = new Team();
+    myTeam.add(zombi);
+    myTeam.add(zombi);
+  }).toThrow('Ошибка');
 });
 
-test('4 digits should be falsy', () => {
-  const username = 'support-1234_company';
-  expect(Validator.validateUsername(username)).toBeFalsy();
+test('should add several characters to the team without duplication', () => {  // дубль
+  const myTeam = new Team();
+  myTeam.addAll(zombi, devil, mage, zombi, devil, mage);
+  const recieved = myTeam.members.size;
+  expect(recieved).toBe(3);
 });
 
-test.each([
-  ['1support-1_company'],
-  ['support-1_company2'],
-  ['-support_company'],
-  ['support-1_company-'],
-  ['_support-1_company'],
-  ['support-1_company_']])(
-  ('no specs or digits at begin/start'),
-  (str) => {
-    expect(Validator.validateUsername(str)).toBeFalsy();
-  },
-);
+test('must correctly convert a set to an array', () => { // массив
+  const myTeam = new Team();
+  myTeam.addAll(zombi, devil);
+  const recieved = myTeam.toArray();
+  const expected = [
+    { name: 'Zombie', className: 'zombi' },
+    { name: 'Daemon', className: 'devil' },
+  ];
+
+  expect(recieved).toEqual(expected);
+});
